@@ -1,7 +1,9 @@
 'use client'
 
 import { axiosInstance } from '@/src/hooks/axiosInstance'
+import { userQueryKeys } from '@/src/hooks/useMe'
 import { getErrorMessage } from '@/src/utilitis/axiosError'
+import { useQueryClient } from '@tanstack/react-query'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useState } from 'react'
@@ -12,7 +14,7 @@ const SignIn = () => {
     const searchParams = useSearchParams()
     const redirect = searchParams.get('redirect')
     const [loading, setLoading] = useState(false)
-
+    const queryClient = useQueryClient();
     const [formData, setFormData] = useState({
         email: '',
         password: '',
@@ -35,6 +37,9 @@ const SignIn = () => {
             })
             if (response.data.success) {
                 toast.success(response.data.message)
+                await queryClient.invalidateQueries({
+                    queryKey: userQueryKeys.me,
+                });
                 // redirect after login
                 router.push(redirect || '/dashboard')
             }

@@ -27,8 +27,7 @@ const HeaderItems = () => {
             <Image
                 width={50}
                 height={50}
-                src={
-                    data?.data?.image ||
+                src={ data?.data?.image?.trim() ||
                     "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=facearea&facepad=4&w=880&h=880&q=100"
                 }
                 alt={data?.data?.name || "User Avatar"}

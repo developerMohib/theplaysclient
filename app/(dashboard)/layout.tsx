@@ -5,9 +5,10 @@ import { cookies } from 'next/headers';
 import { Slide, ToastContainer } from 'react-toastify';
 
 const layoutDashboard = async ({ children }: { children: React.ReactNode }) => {
+
     const cookieStore = await cookies();
     const token = cookieStore?.get('token')?.value;
-
+    console.log('layout Dashboard token:', token);
     // console.log('token', token)
     // if (!token) {
     //     redirect('/signin')

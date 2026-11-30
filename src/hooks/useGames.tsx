@@ -26,19 +26,13 @@ const useGames = () => {
         retry: 2,
         refetchOnWindowFocus: false,
     });
-
     return {
         ...query,
-
         games: query.data?.data ?? [],
-
         totalGames: query.data?.count ?? 0,
     };
 };
-
 export default useGames;
-
-
 
 const getOneGame = async (slug: string): Promise<IGame> => {
     const res = await axiosInstance.get(`/game/my/${slug}`)
@@ -47,16 +41,11 @@ const getOneGame = async (slug: string): Promise<IGame> => {
 export const useOneGame = (slug: string) => {
     return useQuery({
         queryKey: ['onegame', slug],
-
         queryFn: () => getOneGame(slug),
-
         enabled: !!slug,
-
         staleTime: 1000 * 60 * 5,
     })
 }
-
-
 
 const bookOneGame = async (id: string): Promise<IGame> => {
     const res = await axiosInstance.get(`/game/book/${id}`
@@ -66,11 +55,8 @@ const bookOneGame = async (id: string): Promise<IGame> => {
 export const useBookOneGame = (id: string) => {
     return useQuery({
         queryKey: ['game', id],
-
         queryFn: () => bookOneGame(id),
-
         enabled: !!id,
-
         staleTime: 1000 * 60 * 5,
     })
 }

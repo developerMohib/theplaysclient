@@ -31,9 +31,8 @@ const SidebarNavItem = () => {
 
   return (
     <div>
-      <h1 className="capitalize">{role} Panel</h1>
-
-      <ul className="w-fit space-y-2 rounded border p-4">
+      <ul className="w-fit space-y-2 rounded border p-4 min-h-[calc(100vh-1px)]">
+        <h1 className="capitalize font-bold text-red-400 text-center">{role} Panel</h1>
         {navItems?.map((item, index) => (
           <li key={index}>
             <Link
